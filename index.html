@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hologram Gallery</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Full-screen camera: everything else is drawn on top of it -->
+<video id="cam" playsinline muted></video>
+<div class="shade"></div>
+
+<header>
+  <h1>Hologram Gallery</h1>
+  <div class="tabs">
+    <button id="tabManage" class="on">1 · Manage images</button>
+    <button id="tabHolo">2 · Hologram</button>
+  </div>
+</header>
+<div id="hud">Camera is off</div>
+
+<!-- Section 1: manage images -->
+<section id="manage">
+  <div id="grid" aria-label="Image slots"></div>
+  <p id="hint">Add 1 to 10 images to begin. You can use just one or two.</p>
+  <div id="tools">
+    <label class="btn" for="fileAdd">Add images</label>
+    <input id="fileAdd" type="file" accept="image/*" multiple hidden>
+    <label class="btn" for="fileReplace">Replace selected</label>
+    <input id="fileReplace" type="file" accept="image/*" hidden>
+    <button id="btnDelete">Delete selected</button>
+    <div class="tip">Two fingers: point to select, swipe <b>down</b> to delete, swipe <b>left or right</b> to move.</div>
+  </div>
+</section>
+
+<!-- Section 2: hologram -->
+<section id="holo">
+  <div id="base"></div>
+  <div id="ring"></div>
+</section>
+<div id="caption"></div>
+
+<!-- Hand skeleton, drawn over everything -->
+<canvas id="lm"></canvas>
+<div id="cursor"></div>
+<div id="toast"></div>
+<div class="scan"></div>
+
+<div id="start">
+  <div class="box">
+    <h2>Control images with your hand</h2>
+    <p>Allow camera access, then sit about an arm's length from the screen with good light. Your video stays on your computer; nothing is uploaded.</p>
+    <p>You need an internet connection the first time, to load the hand-tracking model.</p>
+    <button id="btnStart" class="on">Allow camera and start</button>
+    <div id="err"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js" crossorigin="anonymous"></script>
+<script src="app.js"></script>
+</body>
+</html>
